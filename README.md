@@ -39,13 +39,14 @@ dokumenty/               załącznik nr 1 do regulaminu i artykuły PDF
 Daty i numer edycji występują w kilku plikach. Przy nowej edycji zmień:
 
 1. `index.html`
-   - znacznik edycji w nagłówku (`XVI edycja, rok szkolny 2025/2026`) i napis `XVI` oraz `TZN 2026` na rysunku układu scalonego,
+   - znacznik edycji w nagłówku (`XVII edycja, rok szkolny 2026/2027`) i hasło edycji pod tytułem (`<p class="motto">`),
    - harmonogram (`<ol class="timeline">`): daty w tekście i w atrybutach `data-start`, `data-end`, `datetime` w formacie `RRRR-MM-DD`. Skrypt sam zaznacza najbliższy etap i pokazuje, za ile dni się zaczyna,
    - daty w sekcji „Jak przebiega konkurs”.
-2. `regulamin.html`: wersję i datę regulaminu oraz wyróżnione terminy (`<strong class="hl">`).
-3. `instrukcja.html` i `rejestracja.html`: terminy rejestracji, I etapu i wyników.
-4. `dokumenty/zalacznik-1-zgoda-rodzicow.doc`: numer edycji i rok szkolny w załączniku.
-5. Rok w stopce każdej strony (`© Techniczne Zakłady Naukowe 2011–RRRR`).
+2. `regulamin.html`: numer edycji pod tytułem i wyróżnione terminy (`<strong class="hl">`).
+3. `zakres.html`: obszary tematyczne (załącznik nr 2 do regulaminu) i listy źródeł do nauki „Skąd się uczyć”.
+4. `instrukcja.html` i `rejestracja.html`: terminy rejestracji, I etapu i wyników.
+5. `dokumenty/zalacznik-1-zgoda-rodzicow.docx`: numer edycji i rok szkolny w załączniku.
+6. Rok w stopce każdej strony (`© Techniczne Zakłady Naukowe 2011–RRRR`).
 
 ## Jak dodać wyniki finału
 
