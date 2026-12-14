@@ -34,12 +34,15 @@ galeria/RRRR/            zdjęcia z finałów, miniatury w galeria/RRRR/min/
 dokumenty/               załącznik nr 1 do regulaminu i artykuły PDF
 ```
 
+Ikony i ilustracje (płytka z układem „CHIPSET XVII”, grafiki w nagłówkach podstron) są rysunkami SVG wpisanymi bezpośrednio w pliki HTML, więc nie trzeba ich osobno wgrywać. Kolory strony (zieleń płytki drukowanej, miedź, zielony LED) są zebrane na początku `style.css`.
+
 ## Jak przygotować stronę na nową edycję
 
 Daty i numer edycji występują w kilku plikach. Przy nowej edycji zmień:
 
 1. `index.html`
    - znacznik edycji w nagłówku (`XVII edycja, rok szkolny 2026/2027`) i hasło edycji pod tytułem (`<p class="motto">`),
+   - terminy rejestracji w linii stanu pod przyciskami (`<p class="status" data-start="…" data-end="…">`). Skrypt sam pisze, czy rejestracja jeszcze się nie zaczęła, trwa (ile dni zostało), czy jest zamknięta,
    - harmonogram (`<ol class="timeline">`): daty w tekście i w atrybutach `data-start`, `data-end`, `datetime` w formacie `RRRR-MM-DD`. Skrypt sam zaznacza najbliższy etap i pokazuje, za ile dni się zaczyna,
    - daty w sekcji „Jak przebiega konkurs”.
 2. `regulamin.html`: numer edycji pod tytułem i wyróżnione terminy (`<strong class="hl">`).

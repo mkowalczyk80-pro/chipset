@@ -42,6 +42,28 @@
     }
   }
 
+  /* Dioda stanu w nagłówku strony głównej: czy rejestracja trwa i ile dni zostało */
+  const status = document.querySelector('.status[data-end]');
+  if (status) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const start = parse(status.dataset.start || status.dataset.end);
+    const end = parse(status.dataset.end);
+    const days = d => d === 1 ? '1 dzień' : d + ' dni';
+    if (today < start) {
+      status.textContent = 'Rejestracja grup rusza za ' + days(Math.round((start - today) / 86400000));
+      status.classList.add('idle');
+    } else if (today <= end) {
+      const left = Math.round((end - today) / 86400000);
+      status.textContent = left === 0 ? 'Rejestracja grup trwa: dziś ostatni dzień'
+        : 'Rejestracja grup trwa: zostało ' + days(left + 1) + ', do ' + end.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+    } else {
+      status.textContent = 'Rejestracja grup jest zamknięta';
+      status.classList.add('idle');
+    }
+  }
+
   /* Galeria: wybór rocznika (adres #rok pozwala podlinkować album) */
   const albums = [...document.querySelectorAll('.album[id]')];
   const filters = [...document.querySelectorAll('.filters a')];
