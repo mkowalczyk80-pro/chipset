@@ -5,7 +5,7 @@ DirectoryIndex index.html
 # Przekierowania ze starych adresów (wersja PHP) na nowe strony,
 # żeby dotychczasowe linki i zakładki nadal działały.
 <IfModule mod_alias.c>
-RedirectMatch 301 ^(.*/)index\.php$ $1
+RedirectMatch 301 ^(.*/)(?<!/platforma/)index\.php$ $1
 RedirectMatch 301 ^(.*/)regulamin[0-9a-z]*\.php$ $1regulamin.html
 RedirectMatch 301 ^(.*/)merytoryka\.php$ $1zakres.html
 RedirectMatch 301 ^(.*/)formularz\.php$ $1rejestracja.html

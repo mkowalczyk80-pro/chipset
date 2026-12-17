@@ -1,0 +1,23 @@
+# Platforma konkursowa Chipset (Apache)
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(config\.php|config\.sample\.php|README\.md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Zdjęcia i style mogą być zapamiętane przez przeglądarkę (adresy plików mają wersję).
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
