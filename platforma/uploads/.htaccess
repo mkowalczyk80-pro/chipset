@@ -1,0 +1,18 @@
+# Tylko obrazy. Żaden skrypt z tego katalogu nie zostanie uruchomiony.
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh|html?|svg)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<IfModule mod_mime.c>
+  RemoveHandler .php .phtml .php5 .php7 .php8 .phar
+  RemoveType .php .phtml .php5 .php7 .php8 .phar
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

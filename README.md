@@ -68,6 +68,12 @@ Skopiuj całą zawartość repozytorium (razem z ukrytym plikiem `.htaccess`) do
 
 Jeśli strona ma stać pod innym adresem niż `/konkurs/`, popraw ścieżkę w linii `ErrorDocument 404` w `.htaccess`.
 
+## Platforma konkursowa
+
+W katalogu `platforma/` jest aplikacja do przeprowadzenia konkursu online: konta drużyn, bank pytań ze zdjęciami, test z zegarem i autozapisem, monitor dla komisji, ranking z kwalifikacją 25 drużyn do finału i punkty za zadania praktyczne. W odróżnieniu od strony wymaga PHP 8 (z bazą SQLite albo MySQL). Instalacja i przebieg dnia konkursu są opisane w [platforma/README.md](platforma/README.md).
+
+Przekierowanie starych adresów `index.php` w `.htaccess` pomija katalog `platforma/`, więc platforma działa pod adresem `/konkurs/platforma/`.
+
 ## Podgląd lokalny
 
 Wystarczy otworzyć `index.html` w przeglądarce. Formularz Google wyświetla się tylko przy połączeniu z internetem.
