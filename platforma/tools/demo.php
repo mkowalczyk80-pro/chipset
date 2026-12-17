@@ -175,6 +175,7 @@ if ($simulate) {
             'stage_id' => $stage1, 'team_id' => $tid, 'started_at' => $start, 'deadline_at' => attempt_deadline($stage, $start),
             'layout' => json_encode($layout), 'ip' => '10.0.' . ($k % 16) . '.' . (20 + $k), 'user_agent' => 'Demo', 'max_score' => stage_max_points($stage1),
         ]);
+        update('teams', ['last_login_at' => $start - mt_rand(30, 300)], 'id = ?', [$tid]);
         $answerN = $running ? mt_rand(3, 12) : count($layout['q']);
         foreach (array_slice($layout['q'], 0, $answerN) as $qid) {
             $q = $qs[$qid];
