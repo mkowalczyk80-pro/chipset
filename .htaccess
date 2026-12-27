@@ -1,0 +1,31 @@
+# Strona Wojewódzkiego Konkursu Informatycznego Chipset
+AddDefaultCharset UTF-8
+DirectoryIndex index.html
+
+# Przekierowania ze starych adresów (wersja PHP) na nowe strony,
+# żeby dotychczasowe linki i zakładki nadal działały.
+<IfModule mod_alias.c>
+RedirectMatch 301 ^(.*/)index\.php$ $1
+RedirectMatch 301 ^(.*/)regulamin[0-9a-z]*\.php$ $1regulamin.html
+RedirectMatch 301 ^(.*/)merytoryka\.php$ $1zakres.html
+RedirectMatch 301 ^(.*/)formularz\.php$ $1rejestracja.html
+RedirectMatch 301 ^(.*/)instrukcja[0-9]*\.php$ $1instrukcja.html
+RedirectMatch 301 ^(.*/)galeria\.php$ $1galeria.html
+RedirectMatch 301 ^(.*/)galeria(2011|2012|2014)/galeria\.html$ $1galeria.html
+RedirectMatch 301 ^(.*/)(wyniki[0-9]*|prasa)\.php$ $1historia.html
+RedirectMatch 301 ^(.*/)kontakt\.php$ $1kontakt.html
+</IfModule>
+
+# Strona błędu 404 (ścieżka zakłada, że strona stoi pod /konkurs/)
+ErrorDocument 404 /konkurs/404.html
+
+# Dłuższe przechowywanie grafik i fontów w pamięci przeglądarki
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 7 days"
+ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
